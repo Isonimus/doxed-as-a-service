@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doxed-as-a-service.example/schema/person.schema.json",
+  "title": "DaaS Fictional Person Profile",
+  "description": "Schema for a fictional personal exposure profile. Every identifier MUST use a reserved, non-routable, or documentation-only value. Real data is rejected.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "profile", "metadata"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "./schema/person.schema.json"
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["country", "identity", "contact", "digital_footprint"],
+      "properties": {
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$",
+          "description": "ISO 3166-1 alpha-2 country code of the fictional persona."
+        },
+        "preferred_language": {
+          "type": "string",
+          "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+        },
+        "identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "national_id": {
+              "type": "string",
+              "description": "Reserved placeholder only. Spanish DNI must be all zeros + X.",
+              "pattern": "^(00000000X|EXAMPLE[0-9]*|NIF-FAKE-[0-9]+)$"
+            },
+            "passport": {
+              "type": "string",
+              "pattern": "^EXAMPLE[0-9]+$"
+            },
+            "date_of_birth": {
+              "type": "string",
+              "const": "1900-01-01",
+              "description": "Fixed sentinel date. Do not use a real DOB."
+            }
+          }
+        },
+        "contact": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "email": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._%+-]+@([A-Za-z0-9.-]+\\.invalid|example\\.(com|net|org))$",
+              "description": "Must use a .invalid domain or example.com/net/org (RFC 2606 / RFC 6761)."
+            },
+            "phone": {
+              "type": "string",
+              "pattern": "^\\+[0-9]{1,3}0{6,}$|^\\+1555010[0-9]{4}$",
+              "description": "Reserved number ranges only (e.g. +34000000000, or +1 555-01xx-xxxx)."
+            },
+            "postal_address": {
+              "type": "string",
+              "const": "1 Fictional Street, Nowhere"
+            }
+          }
+        },
+        "digital_footprint": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "social_networks": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": ["linkedin", "twitter", "x", "github", "mastodon", "bluesky", "tiktok", "instagram", "facebook", "that-one-forum-from-2007"]
+              }
+            },
+            "password_policy": {
+              "type": "string",
+              "enum": ["optimistic", "same-as-last-time", "post-it-on-monitor", "the-dog's-name"]
+            },
+            "mfa_enabled": {
+              "type": "string",
+              "enum": ["eventually", "it-is-complicated", "sms-only-sorry"]
+            }
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fictional", "last_updated"],
+      "properties": {
+        "fictional": {
+          "type": "boolean",
+          "const": true,
+          "description": "Must be literally true. This is the attestation that the profile contains no real data."
+        },
+        "last_updated": {
+          "type": "string",
+          "format": "date"
+        },
+        "privacy_level": {
+          "type": "string",
+          "enum": ["optimistic", "resigned", "post-breach-acceptance"]
+        },
+        "breach_probability": {
+          "type": "string",
+          "enum": ["eventually", "already-happened", "ongoing"]
+        },
+        "consent_status": {
+          "type": "string",
+          "enum": ["not_read", "scrolled_past", "clicked_accept_in_panic"]
+        },
+        "data_retention": {
+          "type": "string",
+          "const": "forever"
+        },
+        "security_audit": {
+          "type": "string",
+          "const": "trust_me_bro"
+        },
+        "right_to_erasure": {
+          "type": "string",
+          "const": "404"
+        },
+        "exposure_status": {
+          "type": "string",
+          "const": "inevitable"
+        }
+      }
+    }
+  }
+}

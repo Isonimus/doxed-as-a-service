@@ -1,0 +1,45 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  schema:
+    name: Validate profiles against schema
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install ajv-cli
+        run: npm install --global ajv-cli@^5 ajv-formats@^3
+
+      - name: Validate example
+        run: |
+          ajv validate \
+            --spec=draft2020 \
+            -c ajv-formats \
+            -s schema/person.schema.json \
+            -d "examples/*.json"
+
+      - name: Validate submitted profiles
+        run: |
+          shopt -s nullglob
+          files=(profiles/*.json)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No profiles/*.json yet, skipping."
+            exit 0
+          fi
+          ajv validate \
+            --spec=draft2020 \
+            -c ajv-formats \
+            -s schema/person.schema.json \
+            -d "profiles/*.json"

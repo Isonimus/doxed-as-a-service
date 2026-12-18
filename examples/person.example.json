@@ -1,0 +1,33 @@
+{
+  "$schema": "./schema/person.schema.json",
+  "profile": {
+    "country": "ES",
+    "preferred_language": "es-ES",
+    "identity": {
+      "national_id": "00000000X",
+      "passport": "EXAMPLE000",
+      "date_of_birth": "1900-01-01"
+    },
+    "contact": {
+      "email": "juan.ejemplo@example.invalid",
+      "phone": "+34000000000",
+      "postal_address": "1 Fictional Street, Nowhere"
+    },
+    "digital_footprint": {
+      "social_networks": ["linkedin", "twitter", "github", "that-one-forum-from-2007"],
+      "password_policy": "same-as-last-time",
+      "mfa_enabled": "sms-only-sorry"
+    }
+  },
+  "metadata": {
+    "fictional": true,
+    "last_updated": "2026-12-18",
+    "privacy_level": "resigned",
+    "breach_probability": "already-happened",
+    "consent_status": "clicked_accept_in_panic",
+    "data_retention": "forever",
+    "security_audit": "trust_me_bro",
+    "right_to_erasure": "404",
+    "exposure_status": "inevitable"
+  }
+}
