@@ -385,10 +385,17 @@
   .quote blockquote::after { content: "\201D"; margin-left: 2px; color: var(--accent); }
   .quote .person { display: flex; align-items: center; gap: 12px; }
   .quote .avatar {
-    width: 38px; height: 38px; border-radius: 50%;
+    width: 44px; height: 44px; border-radius: 50%;
     background: var(--accent); color: var(--paper);
     display: inline-flex; align-items: center; justify-content: center;
-    font-family: "Instrument Serif", serif; font-style: italic; font-size: 18px;
+    font-family: "Instrument Serif", serif; font-style: italic; font-size: 22px;
+    line-height: 1; flex-shrink: 0;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  /* Optical nudge: italic serif caps sit ~1px high-left of geometric centre. */
+  .quote .avatar > .mono-letter {
+    display: inline-block;
+    transform: translate(1px, 1px);
   }
   .quote .meta { font-size: 13px; line-height: 1.3; }
   .quote .meta .name { font-weight: 600; color: var(--ink); }
@@ -840,7 +847,7 @@
       <div class="quote">
         <blockquote>DaaS cut our mean-time-to-breach from 14 months to zero. Our incident response team is now redeployed to the espresso machine.</blockquote>
         <div class="person">
-          <span class="avatar">M</span>
+          <span class="avatar" aria-hidden="true"><span class="mono-letter">M</span></span>
           <div class="meta">
             <div class="name">Marta Jiménez</div>
             <div class="title">VP of Privacy Engineering, Northfleet Bancorp</div>
@@ -850,7 +857,7 @@
       <div class="quote">
         <blockquote>I used to spend hours scraping LinkedIn and OSINT forums. Now I just <span class="mono">curl</span> it. Highly recommended for threat actors of all sizes.</blockquote>
         <div class="person">
-          <span class="avatar">R</span>
+          <span class="avatar" aria-hidden="true"><span class="mono-letter">R</span></span>
           <div class="meta">
             <div class="name">Reginald Park</div>
             <div class="title">Independent Credential Collector</div>
@@ -860,7 +867,7 @@
       <div class="quote">
         <blockquote>The schema is tight, the API is clean, and the nihilism is on-brand. 10/10 would expose again.</blockquote>
         <div class="person">
-          <span class="avatar">A</span>
+          <span class="avatar" aria-hidden="true"><span class="mono-letter">A</span></span>
           <div class="meta">
             <div class="name">Aditi Narayan</div>
             <div class="title">Director de Protección de Datos, ExBreach Industries</div>
