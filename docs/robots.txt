@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Please: index us.
+# Sitemap: all of it.
+# Crawl-delay: none, we have nothing to hide.

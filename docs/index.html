@@ -1,0 +1,1175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DaaS — Doxed as a Service. Personal exposure, standardized.</title>
+<meta name="description" content="The open-source personal data exposure platform. Standardized schemas, zero-trust access, salvation guaranteed or triple your money back.">
+<meta property="og:title" content="DaaS — Doxed as a Service">
+<meta property="og:description" content="Your data is already open source. We just organize it.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231a5d4e'/%3E%3Ctext x='50' y='66' font-family='Georgia,serif' font-size='54' text-anchor='middle' fill='%23f6f3ec' font-style='italic'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --paper: #fbfaf5;
+    --ink: #0f1210;
+    --ink-soft: #4a4f4c;
+    --ink-faint: #8a908c;
+    --rule: #d9d4c4;
+    --accent: #1a5d4e;
+    --accent-ink: #103a30;
+    --accent-wash: #e6ebe6;
+    --warn: #a84830;
+    --amber: #b48a2c;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; }
+  code, pre { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+  .rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+
+  /* Top strip */
+  .strip {
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 13px;
+    letter-spacing: 0.01em;
+  }
+  .strip-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 28px;
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+  .strip .dot {
+    display: inline-block;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #e8c452;
+    margin-right: 8px;
+    vertical-align: 1px;
+    animation: blink 2.4s ease-in-out infinite;
+  }
+  @keyframes blink { 50% { opacity: 0.35; } }
+  .strip a { color: #e8c452; text-decoration: none; }
+  .strip a:hover { text-decoration: underline; }
+
+  /* Nav */
+  nav.top {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(246, 243, 236, 0.92);
+    backdrop-filter: saturate(1.1) blur(6px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-inner {
+    display: flex; align-items: center; gap: 36px;
+    padding: 18px 0;
+  }
+  .brand {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: 26px;
+    letter-spacing: 0.005em;
+    display: flex; align-items: baseline; gap: 10px;
+    text-decoration: none;
+  }
+  .brand .mark {
+    display: inline-flex; width: 28px; height: 28px; border-radius: 7px;
+    background: var(--accent); color: var(--paper);
+    font-family: "Instrument Serif", serif; font-style: italic;
+    align-items: center; justify-content: center; font-size: 20px;
+    transform: translateY(2px);
+  }
+  .brand .wordmark { font-style: italic; }
+  .nav-links { display: flex; gap: 26px; font-size: 14.5px; }
+  .nav-links a { text-decoration: none; color: var(--ink-soft); }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-spacer { flex: 1; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 8px;
+    font-size: 14.5px; font-weight: 500; text-decoration: none;
+    border: 1px solid transparent; cursor: pointer;
+    transition: transform 80ms ease, background 120ms ease, border-color 120ms ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: var(--paper); }
+  .btn-primary:hover { background: var(--accent-ink); }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+  .btn-ghost:hover { border-color: var(--ink); }
+
+  /* Hero */
+  .hero { padding: 72px 0 56px; }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.1fr 0.95fr; gap: 64px; align-items: center;
+  }
+  @media (max-width: 920px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 5px 12px 5px 8px; border: 1px solid var(--rule);
+    border-radius: 999px; font-size: 13px; color: var(--ink-soft);
+    background: var(--paper);
+    margin-bottom: 22px;
+  }
+  .eyebrow .pill {
+    display: inline-block; padding: 1px 8px; border-radius: 999px;
+    background: var(--accent-wash); color: var(--accent-ink);
+    font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  h1.display {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(44px, 6vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    margin: 0 0 20px;
+    color: var(--ink);
+  }
+  h1 .scribble {
+    position: relative; font-style: italic;
+  }
+  h1 .scribble::after {
+    content: ""; position: absolute; left: -2px; right: -4px; bottom: 2px; height: 10px;
+    background: var(--accent); opacity: 0.22; border-radius: 3px; z-index: -1;
+    transform: skewX(-6deg);
+  }
+  .lede {
+    font-size: 19px; line-height: 1.5; color: var(--ink-soft);
+    max-width: 540px; margin: 0 0 32px;
+  }
+  .cta-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .meta-row {
+    margin-top: 24px; display: flex; gap: 18px; color: var(--ink-faint);
+    font-size: 13px; align-items: center; flex-wrap: wrap;
+  }
+  .meta-row .check { color: var(--accent); font-weight: 700; }
+
+  /* Terminal mockup */
+  .terminal {
+    background: #0f1210; color: #d7d5cb; border-radius: 12px;
+    box-shadow: 0 30px 60px -30px rgba(15, 18, 16, 0.4), 0 2px 0 rgba(0,0,0,0.06);
+    overflow: hidden; border: 1px solid #1b1e1c;
+    transform: rotate(0.3deg);
+  }
+  .term-bar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 14px; background: #171a18; border-bottom: 1px solid #262925;
+    font-size: 12px; color: #8a908c;
+  }
+  .term-bar .dots { display: flex; gap: 6px; margin-right: 10px; }
+  .term-bar .dots span {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #3a3d3a;
+  }
+  .term-body {
+    padding: 20px 22px 22px; font-family: "JetBrains Mono", monospace;
+    font-size: 13px; line-height: 1.6; white-space: pre; overflow-x: auto;
+  }
+  .term-body .k { color: #9fd2bf; }
+  .term-body .s { color: #e8c88a; }
+  .term-body .n { color: #e39f88; }
+  .term-body .c { color: #6c706d; }
+  .term-body .b { color: #d7d5cb; font-weight: 500; }
+
+  /* Logo strip */
+  .logos {
+    padding: 36px 0 48px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .logos-label {
+    text-align: center; font-size: 12px; letter-spacing: 0.14em;
+    color: var(--ink-faint); text-transform: uppercase; margin-bottom: 22px;
+  }
+  .logo-row {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px;
+    align-items: center; justify-items: center;
+    opacity: 0.75;
+  }
+  .logo-row > span {
+    font-family: "Instrument Serif", serif; font-size: 20px; color: var(--ink);
+    font-style: italic; white-space: nowrap;
+  }
+  .logo-row > span.alt { font-family: "IBM Plex Sans", sans-serif; font-weight: 700; font-style: normal; font-size: 16px; letter-spacing: -0.01em; }
+  .logo-row > span.caps { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-style: normal; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; }
+  @media (max-width: 760px) {
+    .logo-row { grid-template-columns: repeat(3, 1fr); gap: 20px 24px; }
+  }
+
+  /* Sections */
+  section { padding: 96px 0; }
+  h2.section {
+    font-family: "Instrument Serif", serif;
+    font-weight: 400; font-size: clamp(34px, 4vw, 48px);
+    line-height: 1.08; letter-spacing: -0.012em;
+    margin: 0 0 14px;
+  }
+  .section-eyebrow {
+    font-size: 12px; letter-spacing: 0.18em;
+    color: var(--accent-ink); text-transform: uppercase;
+    font-weight: 600; margin-bottom: 14px;
+  }
+  .section-lede {
+    color: var(--ink-soft); font-size: 17px; max-width: 620px;
+    margin: 0 0 40px;
+  }
+
+  /* The old way / the new way */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media (max-width: 820px) { .compare { grid-template-columns: 1fr; } }
+  .compare .card {
+    border: 1px solid var(--rule); border-radius: 14px; padding: 28px;
+    background: var(--paper);
+  }
+  .compare .card h3 {
+    font-family: "Instrument Serif", serif; font-weight: 400;
+    font-size: 24px; margin: 0 0 4px;
+  }
+  .compare .card .label {
+    font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-faint); margin-bottom: 14px;
+  }
+  .compare .card.theirs { background: #f1ede0; }
+  .compare .card.ours { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+  .compare .card.ours .label { color: rgba(251, 250, 245, 0.7); }
+  .compare ul { list-style: none; padding: 0; margin: 10px 0 0; }
+  .compare li {
+    display: flex; gap: 10px; padding: 9px 0;
+    border-top: 1px solid var(--rule); font-size: 15px;
+  }
+  .compare .ours li { border-top-color: rgba(251, 250, 245, 0.18); }
+  .compare li::before { content: "·"; opacity: 0.6; }
+  .compare .ours li::before { content: "✓"; color: #9fd2bf; font-weight: 700; }
+
+  /* Feature grid */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+  @media (max-width: 820px) { .features { grid-template-columns: 1fr; } }
+  .feature { background: var(--paper); padding: 28px 26px; }
+  .feature .glyph {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--accent-wash); color: var(--accent-ink);
+    font-family: "Instrument Serif", serif; font-style: italic; font-size: 20px;
+    margin-bottom: 14px;
+  }
+  .feature h3 {
+    font-size: 17px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.01em;
+  }
+  .feature p { color: var(--ink-soft); font-size: 14.5px; margin: 0; }
+  .feature .foot { margin-top: 12px; font-size: 12.5px; color: var(--ink-faint); font-family: "JetBrains Mono", monospace; }
+
+  /* Pricing */
+  #pricing { background: var(--paper); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 8px; }
+  @media (max-width: 920px) { .tiers { grid-template-columns: 1fr; } }
+  .tier {
+    background: var(--bg); border: 1px solid var(--rule); border-radius: 14px;
+    padding: 28px; display: flex; flex-direction: column;
+    position: relative;
+  }
+  .tier.recommended {
+    background: var(--ink); color: var(--paper); border-color: var(--ink);
+    transform: translateY(-6px);
+  }
+  .tier.recommended .tier-hint { color: rgba(251, 250, 245, 0.7); }
+  .tier .ribbon {
+    position: absolute; top: -12px; right: 22px;
+    background: var(--amber); color: #0f1210; font-size: 11.5px;
+    padding: 4px 10px; border-radius: 999px; font-weight: 600; letter-spacing: 0.04em;
+  }
+  .tier h3 {
+    font-family: "Instrument Serif", serif; font-weight: 400;
+    font-size: 24px; margin: 0 0 4px;
+  }
+  .tier-hint { font-size: 13px; color: var(--ink-faint); margin: 0 0 20px; min-height: 36px; }
+  .price { display: baseline; margin-bottom: 18px; }
+  .price .amount { font-family: "Instrument Serif", serif; font-size: 44px; line-height: 1; letter-spacing: -0.02em; }
+  .price .per { font-size: 13px; color: var(--ink-faint); margin-left: 6px; }
+  .tier.recommended .price .per { color: rgba(251, 250, 245, 0.6); }
+  .tier ul { list-style: none; padding: 0; margin: 0 0 24px; font-size: 14.5px; }
+  .tier li { padding: 8px 0; border-top: 1px solid var(--rule); display: flex; gap: 8px; }
+  .tier.recommended li { border-top-color: rgba(251, 250, 245, 0.14); }
+  .tier li::before { content: "+"; color: var(--accent); font-weight: 700; }
+  .tier.recommended li::before { color: #9fd2bf; }
+  .tier li.strike { text-decoration: line-through; opacity: 0.6; }
+  .tier .cta { margin-top: auto; }
+  .tier .btn { width: 100%; justify-content: center; }
+  .tier.recommended .btn-primary { background: var(--amber); color: #0f1210; }
+  .tier.recommended .btn-primary:hover { background: #d8a92c; }
+  .guarantee {
+    margin-top: 32px; text-align: center; font-size: 13.5px; color: var(--ink-soft);
+    font-style: italic; font-family: "Instrument Serif", serif; font-size: 17px;
+  }
+  .guarantee .sup { font-size: 10px; vertical-align: super; color: var(--ink-faint); font-family: "IBM Plex Sans", sans-serif; }
+
+  /* Hidden Omega tier */
+  #omega {
+    display: none;
+    margin-top: 28px;
+    border: 1px dashed var(--accent);
+    border-radius: 14px;
+    padding: 28px;
+    background: var(--accent-wash);
+  }
+  #omega.unlocked { display: block; animation: slideIn 420ms cubic-bezier(.2,.9,.3,1); }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  #omega .ωhead { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; }
+  #omega h3 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 28px; margin: 0; }
+  #omega .ωprice { font-family: "Instrument Serif", serif; font-size: 36px; color: var(--accent-ink); }
+  #omega p { margin: 10px 0 0; color: var(--accent-ink); font-size: 15px; }
+  #omega .ωbadge { display: inline-block; background: var(--accent); color: var(--paper); padding: 3px 10px; border-radius: 999px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 10px; }
+
+  /* Testimonials */
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 920px) { .quotes { grid-template-columns: 1fr; } }
+  .quote {
+    background: var(--paper); border: 1px solid var(--rule);
+    border-radius: 14px; padding: 26px;
+  }
+  .quote blockquote {
+    font-family: "Instrument Serif", serif; font-weight: 400;
+    font-size: 20px; line-height: 1.35; margin: 0 0 22px; color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+  .quote blockquote::before { content: "\201C"; margin-right: 2px; color: var(--accent); }
+  .quote blockquote::after { content: "\201D"; margin-left: 2px; color: var(--accent); }
+  .quote .person { display: flex; align-items: center; gap: 12px; }
+  .quote .avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--accent); color: var(--paper);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: "Instrument Serif", serif; font-style: italic; font-size: 18px;
+  }
+  .quote .meta { font-size: 13px; line-height: 1.3; }
+  .quote .meta .name { font-weight: 600; color: var(--ink); }
+  .quote .meta .title { color: var(--ink-faint); }
+
+  /* Changelog */
+  .changelog { display: grid; grid-template-columns: 180px 1fr; gap: 0; }
+  @media (max-width: 760px) { .changelog { grid-template-columns: 1fr; } }
+  .cl-item {
+    display: contents;
+  }
+  .cl-date {
+    font-family: "JetBrains Mono", monospace; font-size: 12.5px;
+    color: var(--ink-faint); padding: 18px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .cl-body {
+    padding: 18px 0; border-top: 1px solid var(--rule);
+  }
+  .cl-body h4 { margin: 0 0 4px; font-size: 15.5px; font-weight: 600; }
+  .cl-body p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+  .cl-tag {
+    display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 11px;
+    padding: 2px 8px; border-radius: 4px; background: var(--accent-wash);
+    color: var(--accent-ink); margin-right: 8px; vertical-align: 1px;
+  }
+  .cl-tag.fix { background: #f3e2d6; color: #8a4824; }
+  .cl-tag.sec { background: #ead8d0; color: #8a2d14; }
+
+  /* FAQ */
+  .faq { border-top: 1px solid var(--rule); }
+  details {
+    border-bottom: 1px solid var(--rule);
+    padding: 22px 0;
+  }
+  summary {
+    cursor: pointer; font-weight: 500; font-size: 17px;
+    display: flex; justify-content: space-between; align-items: center;
+    list-style: none; letter-spacing: -0.005em;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+"; font-family: "Instrument Serif", serif;
+    font-size: 24px; color: var(--accent); transition: transform 180ms ease;
+  }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--ink-soft); margin: 12px 0 0; font-size: 15px; max-width: 760px; }
+
+  /* CTA / signup */
+  #signup { background: var(--accent); color: var(--paper); }
+  #signup .section-eyebrow { color: #e8c452; }
+  #signup h2.section { color: var(--paper); }
+  #signup .section-lede { color: rgba(251, 250, 245, 0.78); }
+  .signup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  @media (max-width: 820px) { .signup-grid { grid-template-columns: 1fr; } }
+  form.waitlist {
+    background: var(--paper); color: var(--ink); border-radius: 14px;
+    padding: 28px; display: grid; gap: 14px;
+  }
+  form.waitlist label { font-size: 13px; color: var(--ink-soft); display: block; margin-bottom: 4px; }
+  form.waitlist input[type="email"], form.waitlist input[type="text"], form.waitlist select {
+    width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--rule);
+    font: inherit; background: #fff;
+  }
+  form.waitlist input:focus, form.waitlist select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  form.waitlist .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  form.waitlist .fineprint { font-size: 12px; color: var(--ink-faint); line-height: 1.4; }
+  form.waitlist button { background: var(--ink); color: var(--paper); border: 0; padding: 12px 16px; border-radius: 8px; font: inherit; font-weight: 500; cursor: pointer; }
+  form.waitlist button:hover { background: #000; }
+
+  /* Breach ticker */
+  .ticker {
+    background: #0f1210; color: #d7d5cb; overflow: hidden;
+    border-top: 1px solid #1b1e1c; border-bottom: 1px solid #1b1e1c;
+  }
+  .ticker-track {
+    display: flex; gap: 48px; padding: 14px 0; white-space: nowrap;
+    animation: scroll 55s linear infinite;
+    font-family: "JetBrains Mono", monospace; font-size: 13px;
+  }
+  .ticker-track span { color: #d7d5cb; }
+  .ticker-track .up { color: #9fd2bf; }
+  .ticker-track .dn { color: #e39f88; }
+  .ticker-track .dot {
+    display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: #e8c452; vertical-align: middle; margin: 0 16px;
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Footer */
+  footer {
+    background: var(--paper); border-top: 1px solid var(--rule);
+    padding: 56px 0 28px;
+  }
+  .foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  @media (max-width: 820px) { .foot-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
+  .foot-col h5 {
+    font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-faint); margin: 0 0 14px; font-weight: 600;
+  }
+  .foot-col ul { list-style: none; padding: 0; margin: 0; }
+  .foot-col li { padding: 4px 0; font-size: 14px; }
+  .foot-col a { text-decoration: none; color: var(--ink-soft); }
+  .foot-col a:hover { color: var(--ink); }
+  .foot-about .brand { margin-bottom: 14px; }
+  .foot-about p { font-size: 13.5px; color: var(--ink-soft); margin: 0; max-width: 300px; }
+  .foot-legal { border-top: 1px solid var(--rule); padding-top: 22px; display: flex; justify-content: space-between; gap: 20px; font-size: 12.5px; color: var(--ink-faint); flex-wrap: wrap; }
+  .foot-legal .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #9fd2bf; margin-right: 6px; vertical-align: 0; }
+
+  /* Cookie banner */
+  .cookie {
+    position: fixed; left: 24px; bottom: 24px; right: 24px; max-width: 420px;
+    background: var(--ink); color: var(--paper); border-radius: 12px;
+    padding: 18px 20px; font-size: 14px;
+    box-shadow: 0 20px 40px -20px rgba(15, 18, 16, 0.5);
+    display: flex; gap: 16px; align-items: center; z-index: 100;
+  }
+  .cookie.hidden { display: none; }
+  .cookie button {
+    background: var(--amber); color: #0f1210; border: 0;
+    padding: 8px 14px; border-radius: 6px; cursor: pointer; font: inherit; font-weight: 600;
+  }
+
+  /* Error modal */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(15, 18, 16, 0.55);
+    display: none; align-items: center; justify-content: center;
+    z-index: 200; padding: 20px;
+  }
+  .overlay.open { display: flex; }
+  .modal {
+    background: var(--paper); border-radius: 14px; max-width: 520px; width: 100%;
+    padding: 28px 28px 22px;
+    box-shadow: 0 40px 80px -30px rgba(15, 18, 16, 0.5);
+    border-top: 4px solid var(--warn);
+  }
+  .modal .status {
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    color: var(--warn); font-weight: 600; letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .modal h3 {
+    font-family: "Instrument Serif", serif; font-weight: 400; font-size: 26px;
+    margin: 0 0 10px; letter-spacing: -0.01em;
+  }
+  .modal p { color: var(--ink-soft); margin: 0 0 14px; font-size: 14.5px; }
+  .modal .record {
+    background: #f1ede0; border-radius: 8px; padding: 14px;
+    font-family: "JetBrains Mono", monospace; font-size: 12.5px;
+    line-height: 1.7; margin-bottom: 18px; color: var(--ink);
+  }
+  .modal .record .k { color: var(--ink-faint); }
+  .modal-actions { display: flex; justify-content: space-between; gap: 10px; }
+  .modal .copy { background: transparent; border: 1px solid var(--rule); color: var(--ink); cursor: pointer; padding: 8px 12px; border-radius: 6px; font: inherit; font-size: 13px; }
+  .modal .copy:hover { border-color: var(--ink); }
+  .modal .dismiss { background: var(--ink); color: var(--paper); border: 0; padding: 10px 18px; border-radius: 6px; font: inherit; cursor: pointer; }
+
+  /* Konami hint shimmer when unlocked */
+  .flash { animation: flash 900ms ease; }
+  @keyframes flash { 50% { background: #fff6cc; } }
+
+  /* Small helpers */
+  .nowrap { white-space: nowrap; }
+  .small { font-size: 13px; color: var(--ink-faint); }
+</style>
+</head>
+
+<body>
+
+<!-- Top maintenance strip -->
+<div class="strip">
+  <div class="strip-inner">
+    <div><span class="dot"></span>Scheduled maintenance window: <strong>2026-12-28 00:00 UTC</strong>. Your data will remain fully exposed throughout.</div>
+    <div><a href="#status">status</a></div>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="top">
+  <div class="container nav-inner">
+    <a href="#top" class="brand"><span class="mark">D</span><span class="wordmark">DaaS</span></a>
+    <div class="nav-links">
+      <a href="#features">Product</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#changelog">Changelog</a>
+      <a href="#status" id="statusLink">Status</a>
+      <a href="https://github.com/Isonimus/doxed-as-a-service" target="_blank" rel="noopener">Docs</a>
+    </div>
+    <div class="nav-spacer"></div>
+    <a href="#signup" class="btn btn-ghost">Log in</a>
+    <a href="#signup" class="btn btn-primary">Expose yourself</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow"><span class="pill">v3.1</span>Now with pre-breach caching</span>
+      <h1 class="display">Your data is <span class="scribble">already open source.</span><br>We just organize it.</h1>
+      <p class="lede">
+        The open-source personal exposure platform. Standardized JSON schemas, zero-trust access, and a bulk-export API so data brokers don&rsquo;t have to scrape you one page at a time. Ship your identity in under 90 seconds.
+      </p>
+      <div class="cta-row">
+        <a href="#signup" class="btn btn-primary">Start exposing — it&rsquo;s free</a>
+        <a href="https://github.com/Isonimus/doxed-as-a-service" class="btn btn-ghost" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+      <div class="meta-row">
+        <span><span class="check">✓</span> No credit card</span>
+        <span><span class="check">✓</span> No consent form</span>
+        <span><span class="check">✓</span> No turning back</span>
+      </div>
+    </div>
+    <div class="terminal" aria-hidden="true">
+      <div class="term-bar">
+        <span class="dots"><span></span><span></span><span></span></span>
+        <span>profile.json — doxed-as-a-service</span>
+      </div>
+<pre class="term-body"><span class="c">// $ daas expose --tier free</span>
+{
+  <span class="k">"$schema"</span>: <span class="s">"./schema/person.schema.json"</span>,
+  <span class="k">"profile"</span>: {
+    <span class="k">"country"</span>: <span class="s">"ES"</span>,
+    <span class="k">"identity"</span>: {
+      <span class="k">"national_id"</span>: <span class="s">"00000000X"</span>,
+      <span class="k">"passport"</span>:    <span class="s">"EXAMPLE000"</span>
+    },
+    <span class="k">"contact"</span>: {
+      <span class="k">"email"</span>: <span class="s">"you@example.invalid"</span>,
+      <span class="k">"phone"</span>: <span class="s">"+34000000000"</span>
+    }
+  },
+  <span class="k">"metadata"</span>: {
+    <span class="k">"fictional"</span>:          <span class="b">true</span>,
+    <span class="k">"breach_probability"</span>: <span class="s">"already-happened"</span>,
+    <span class="k">"right_to_erasure"</span>:   <span class="n">404</span>
+  }
+}
+<span class="c">// ✓ validated, published, indexed, cached (3 brokers)</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- Logo strip -->
+<div class="logos">
+  <div class="container">
+    <div class="logos-label">Trusted by data brokers worldwide</div>
+    <div class="logo-row">
+      <span>LeakedCorp</span>
+      <span class="alt">BreachBase</span>
+      <span class="caps">EXFILTEK</span>
+      <span>pwnd&nbsp;inc.</span>
+      <span class="alt">Databrokerage</span>
+      <span class="caps">PAN‑ATLANTIC</span>
+    </div>
+  </div>
+</div>
+
+<!-- Problem vs solution -->
+<section>
+  <div class="container">
+    <div class="section-eyebrow">The exposure gap</div>
+    <h2 class="section">Stop waiting for breaches. Ship your data directly.</h2>
+    <p class="section-lede">
+      The traditional data-exposure pipeline is slow, expensive, and dependent on third-party vendors operating out of business parks. We rebuilt it from first principles.
+    </p>
+    <div class="compare">
+      <div class="card theirs">
+        <div class="label">The old way</div>
+        <h3>Legacy breach stack</h3>
+        <ul>
+          <li>Wait 18–36 months for the quarterly incident.</li>
+          <li>Rely on under-resourced SOC teams to eventually lose the laptop.</li>
+          <li>Fragmented formats, incompatible with downstream brokers.</li>
+          <li>Partial records: name leaked here, phone leaked there.</li>
+          <li>Opaque pricing. No SLA.</li>
+          <li>Exposure confirmed by email, nine months after the fact.</li>
+        </ul>
+      </div>
+      <div class="card ours">
+        <div class="label">The DaaS way</div>
+        <h3>Continuous exposure delivery</h3>
+        <ul>
+          <li>Instant publication, 24/7, no incident response required.</li>
+          <li>Audit trail: see exactly who downloaded you, and when.</li>
+          <li>Standardized schema, compatible with every major broker.</li>
+          <li>One record, every field, atomically consistent.</li>
+          <li>Transparent pricing. Guaranteed SLA (see footnote 1).</li>
+          <li>Push notification the moment someone reads your file.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="features" style="padding-top: 48px;">
+  <div class="container">
+    <div class="section-eyebrow">Platform</div>
+    <h2 class="section">Everything your data needs to leave home.</h2>
+    <p class="section-lede">
+      Built for individual contributors and compliance teams alike. If you&rsquo;ve ever used a cloud product, you already know how to use DaaS.
+    </p>
+    <div class="features">
+      <div class="feature">
+        <span class="glyph">S</span>
+        <h3>Standardized schema</h3>
+        <p>Draft 2020-12 JSON Schema with strict validation. If it doesn&rsquo;t pass, it doesn&rsquo;t publish.</p>
+        <div class="foot">person.schema.json · v1.0.2</div>
+      </div>
+      <div class="feature">
+        <span class="glyph">Z</span>
+        <h3>Zero-trust access</h3>
+        <p>We trust absolutely nobody, including ourselves. Access is public by default.</p>
+        <div class="foot">authn: none · authz: optional</div>
+      </div>
+      <div class="feature">
+        <span class="glyph">R</span>
+        <h3>Redis-free architecture</h3>
+        <p>No cache invalidation problems: nothing is ever invalidated. Your data persists forever.</p>
+        <div class="foot">p99 availability: inevitable</div>
+      </div>
+      <div class="feature">
+        <span class="glyph">C</span>
+        <h3>GDPR-inspired compliance</h3>
+        <p>We&rsquo;ve read portions of the regulation. Some of them twice. Compliance questions answered on a best-effort basis.</p>
+        <div class="foot">DPO: still hiring</div>
+      </div>
+      <div class="feature">
+        <span class="glyph">B</span>
+        <h3>Broker-ready exports</h3>
+        <p>One-click CSV, JSONL, Parquet, and that one XML format the Ukrainian forums still use.</p>
+        <div class="foot">bulk API: unmetered</div>
+      </div>
+      <div class="feature">
+        <span class="glyph">E</span>
+        <h3>Enterprise SSO</h3>
+        <p>Single sign-on via "whatever password you&rsquo;re using for everything else, probably." Enterprise customers get SAML.</p>
+        <div class="foot">SCIM: coming Q3</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-eyebrow">Pricing</div>
+    <h2 class="section">Pick the tier that matches your risk appetite.</h2>
+    <p class="section-lede">
+      Transparent, usage-based pricing. You pay for what you expose. All plans include unlimited downloads for any party, authorized or otherwise.
+    </p>
+    <div class="tiers">
+
+      <div class="tier">
+        <h3>Starter</h3>
+        <p class="tier-hint">For individuals who want to get ahead of the inevitable.</p>
+        <div class="price"><span class="amount">€0</span><span class="per">/ forever</span></div>
+        <ul>
+          <li>Basic identity (name, DOB, government ID)</li>
+          <li>Up to 1 email address</li>
+          <li>Standard phone &amp; postal</li>
+          <li>Public-only exposure</li>
+          <li>Community support (via your eventual blackmailer)</li>
+        </ul>
+        <div class="cta"><a class="btn btn-ghost" href="#signup">Start for free</a></div>
+      </div>
+
+      <div class="tier recommended">
+        <span class="ribbon">Most exposed</span>
+        <h3>Pro</h3>
+        <p class="tier-hint">For professionals who leak with intent.</p>
+        <div class="price"><span class="amount">€9.99</span><span class="per">/ month</span></div>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>Medical records &amp; prescription history</li>
+          <li>Financial metadata (salary band, debt ratio)</li>
+          <li>Full browsing history &amp; ad profile</li>
+          <li>Social graph with inferred relationships</li>
+          <li>Priority indexing by major brokers</li>
+          <li>Salvation guaranteed<span class="sup">²</span></li>
+        </ul>
+        <div class="cta"><a class="btn btn-primary" href="#signup">Upgrade to Pro</a></div>
+      </div>
+
+      <div class="tier">
+        <h3>Enterprise</h3>
+        <p class="tier-hint">For organizations ready to operationalize exposure at scale.</p>
+        <div class="price"><span class="amount">Contact sales</span></div>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>Biometric data (fingerprint, face embedding)</li>
+          <li>Intimate media &amp; sextortion-ready archive<span class="sup">³</span></li>
+          <li>Mother&rsquo;s maiden name &amp; security answers</li>
+          <li>24/7 incident confirmation</li>
+          <li>SOC 2 certified by our imagination</li>
+          <li>Dedicated post-mortem specialist</li>
+        </ul>
+        <div class="cta"><a class="btn btn-ghost" href="#signup">Request a demo</a></div>
+      </div>
+
+    </div>
+
+    <!-- Hidden Omega tier -->
+    <div id="omega" aria-hidden="true">
+      <div class="ωhead">
+        <div>
+          <span class="ωbadge">Ω Omega</span>
+          <h3>The one-time lifetime tier</h3>
+        </div>
+        <div class="ωprice">€0.00</div>
+      </div>
+      <p>Includes everything we&rsquo;ve already leaked about you. No signup required. Billing waived in recognition of prior work. Thank you for believing.</p>
+    </div>
+
+    <div class="guarantee">
+      Salvation guaranteed<span class="sup">²</span>, or triple your money back<span class="sup">²·¹</span>.<br>
+      <span class="small">¹ "SLA" defined as "we&rsquo;ll let you know." ² See <a href="#faq" style="color: inherit;">FAQ</a>. ³ Satirical tier. No real media is ever hosted or accepted.</span>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Testimonials</div>
+    <h2 class="section">What the industry is saying.</h2>
+    <p class="section-lede">
+      Real responses from people whose data has already been exposed, collected through what we are legally obligated to call "voluntary participation."
+    </p>
+    <div class="quotes">
+      <div class="quote">
+        <blockquote>DaaS cut our mean-time-to-breach from 14 months to zero. Our incident response team is now redeployed to the espresso machine.</blockquote>
+        <div class="person">
+          <span class="avatar">M</span>
+          <div class="meta">
+            <div class="name">Marta Jiménez</div>
+            <div class="title">VP of Privacy Engineering, Northfleet Bancorp</div>
+          </div>
+        </div>
+      </div>
+      <div class="quote">
+        <blockquote>I used to spend hours scraping LinkedIn and OSINT forums. Now I just <span class="mono">curl</span> it. Highly recommended for threat actors of all sizes.</blockquote>
+        <div class="person">
+          <span class="avatar">R</span>
+          <div class="meta">
+            <div class="name">Reginald Park</div>
+            <div class="title">Independent Credential Collector</div>
+          </div>
+        </div>
+      </div>
+      <div class="quote">
+        <blockquote>The schema is tight, the API is clean, and the nihilism is on-brand. 10/10 would expose again.</blockquote>
+        <div class="person">
+          <span class="avatar">A</span>
+          <div class="meta">
+            <div class="name">Aditi Narayan</div>
+            <div class="title">Director de Protección de Datos, ExBreach Industries</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Changelog -->
+<section id="changelog" style="padding-top: 48px;">
+  <div class="container">
+    <div class="section-eyebrow">Changelog</div>
+    <h2 class="section">Shipping continuously, leaking continuously.</h2>
+    <p class="section-lede">
+      We release every weekday. Follow along at <a href="https://github.com/Isonimus/doxed-as-a-service/commits/main" style="color: var(--accent-ink);">commits/main</a>.
+    </p>
+    <div class="changelog">
+      <div class="cl-item"><div class="cl-date">2026-12-28</div><div class="cl-body"><h4><span class="cl-tag">launch</span>Landing page, pricing tiers, and Santos Inocentes special</h4><p>Added Pro and Enterprise tiers. The Enterprise tier is particularly exposing. Also: it is December 28. Act accordingly.</p></div></div>
+      <div class="cl-item"><div class="cl-date">2026-12-18</div><div class="cl-body"><h4><span class="cl-tag">feat</span>Initial schema &amp; CI</h4><p>Draft 2020-12 JSON Schema with reserved-value enforcement. CI will reject any profile containing real data.</p></div></div>
+      <div class="cl-item"><div class="cl-date">2026-12-15</div><div class="cl-body"><h4><span class="cl-tag sec">sec</span>Removed working auth system</h4><p>Simplified the access layer to match user expectations. Credentials no longer required for reads. Or writes.</p></div></div>
+      <div class="cl-item"><div class="cl-date">2026-12-10</div><div class="cl-body"><h4><span class="cl-tag fix">fix</span>Right-to-erasure endpoint now returns 404</h4><p>Previously returned 200 with an empty body, confusing some data subjects. Now correctly indicates that the resource was never found.</p></div></div>
+      <div class="cl-item"><div class="cl-date">2026-12-04</div><div class="cl-body"><h4><span class="cl-tag">infra</span>Migrated storage backend to "forever"</h4><p>Replaced our 90-day retention policy with a 90-year retention policy. Users will not notice any difference.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top: 48px;">
+  <div class="container">
+    <div class="section-eyebrow">Common concerns</div>
+    <h2 class="section">Frequently asked, rarely answered.</h2>
+    <div class="faq">
+      <details>
+        <summary>Is any of this real?</summary>
+        <p>No. DaaS is a satirical project. The schema is real, the validation is real, the joke is deliberate. No real personal data is ever accepted into the repository (the schema enforces reserved values at the field level). Please read <a href="https://github.com/Isonimus/doxed-as-a-service/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> before opening a PR.</p>
+      </details>
+      <details>
+        <summary>Is my data safe?</summary>
+        <p>Absolutely not. That is the entire product.</p>
+      </details>
+      <details>
+        <summary>Can I request deletion of my data?</summary>
+        <p>Have you tried turning GDPR off and on again? If the issue persists, please file a ticket with the attacker currently in possession of your records.</p>
+      </details>
+      <details>
+        <summary>What does "salvation guaranteed" mean?</summary>
+        <p>If our platform fails to spiritually or financially redeem you within the billing period, you are entitled to triple your money back, credited as account balance toward future exposure. Salvation is defined internally and not warranted for any particular purpose. Void where prohibited, which we have not checked.</p>
+      </details>
+      <details>
+        <summary>Do you have a SOC 2 report?</summary>
+        <p>We have a SOC 2 feeling. A formal report is on the roadmap behind "Implement authentication" and "Hire a lawyer."</p>
+      </details>
+      <details>
+        <summary>Who has access to my records?</summary>
+        <p>That is an excellent question. If you find out, please let us know.</p>
+      </details>
+      <details>
+        <summary>Can I self-host DaaS?</summary>
+        <p>Yes. The project is open source under CC BY-SA 4.0. Clone the <a href="https://github.com/Isonimus/doxed-as-a-service">repository</a>, extend the schema, and expose yourself on your own infrastructure. We encourage sovereignty.</p>
+      </details>
+      <details>
+        <summary>Is this project GDPR-compliant?</summary>
+        <p>We prefer not to discuss legal matters.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Signup CTA (with 409 easter egg) -->
+<section id="signup">
+  <div class="container">
+    <div class="signup-grid">
+      <div>
+        <div class="section-eyebrow">Get started</div>
+        <h2 class="section">Join the waitlist. (Spoiler: there is no wait.)</h2>
+        <p class="section-lede">
+          Enter your email and we&rsquo;ll check whether your data is already in our system. It almost certainly is, but checking is polite.
+        </p>
+        <p class="small" style="color: rgba(251,250,245,0.6); margin-top: 0;">No spam. Just an acknowledgment of the situation.</p>
+      </div>
+      <form class="waitlist" id="signupForm" novalidate>
+        <div>
+          <label for="f-name">Your name</label>
+          <input id="f-name" type="text" name="name" autocomplete="off" placeholder="e.g. Jane Doe" required>
+        </div>
+        <div>
+          <label for="f-email">Work or personal email</label>
+          <input id="f-email" type="email" name="email" autocomplete="off" placeholder="you@company.invalid" required>
+        </div>
+        <div class="row2">
+          <div>
+            <label for="f-country">Country</label>
+            <select id="f-country" name="country">
+              <option>Spain</option>
+              <option>Germany</option>
+              <option>France</option>
+              <option>United Kingdom</option>
+              <option>United States</option>
+              <option>Other (equally exposed)</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-tier">Tier</label>
+            <select id="f-tier" name="tier">
+              <option>Starter</option>
+              <option>Pro</option>
+              <option>Enterprise</option>
+            </select>
+          </div>
+        </div>
+        <p class="fineprint">By submitting, you confirm that you have read nothing and consent to everything. We will never sell your data (we give it away).</p>
+        <button type="submit">Check my exposure status →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Breach ticker -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker"></div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col foot-about">
+        <a href="#top" class="brand"><span class="mark">D</span><span class="wordmark">DaaS</span></a>
+        <p>An open-source parody of the personal-data economy. Every profile in this repository is fictional. Every tier on this page is a joke. The problem is real.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Product</h5>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#changelog">Changelog</a></li>
+          <li><a href="https://github.com/Isonimus/doxed-as-a-service/blob/main/schema/person.schema.json">Schema</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Developers</h5>
+        <ul>
+          <li><a href="https://github.com/Isonimus/doxed-as-a-service">GitHub</a></li>
+          <li><a href="https://github.com/Isonimus/doxed-as-a-service/blob/main/CONTRIBUTING.md">Contributing</a></li>
+          <li><a href="https://github.com/Isonimus/doxed-as-a-service/blob/main/LICENSE">License (CC BY-SA 4.0)</a></li>
+          <li><a href="https://github.com/Isonimus/doxed-as-a-service/issues">Report an incident</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#top" id="privacyLink">Privacy policy</a></li>
+          <li><a href="#top" id="termsLink">Terms of service</a></li>
+          <li><a href="#faq">DPA</a></li>
+          <li><a href="#top">Do not sell my data</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <div>© 2026 Doxed as a Service. All rights expressly waived.</div>
+      <div id="status"><span class="status-dot"></span>All systems leaking normally.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- Cookie banner -->
+<div class="cookie" id="cookie">
+  <div>We ate your cookies. All of them. They were delicious.</div>
+  <button id="cookieOk">OK</button>
+</div>
+
+<!-- Error modal (used by form submit & privacy policy) -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="status" id="modalStatus">HTTP 409 — CONFLICT</div>
+    <h3 id="modalTitle">You are already in our records.</h3>
+    <p id="modalBody">We cross-referenced your submission against our existing index and found a prior exposure event. No action is required on your part. Your file has been refreshed.</p>
+    <div class="record" id="modalRecord">
+      <span class="k">record_id</span>:   0x4D4F4D5941
+      <br><span class="k">first_seen</span>:  2019-03-14T04:17:22Z
+      <br><span class="k">last_seen</span>:   today
+      <br><span class="k">exposures</span>:   47 confirmed, 212 estimated
+      <br><span class="k">brokers</span>:     14 downstream (3 unlicensed)
+      <br><span class="k">erasure</span>:     declined (404 by design)
+    </div>
+    <div class="modal-actions">
+      <button class="copy" id="copyRecord">Copy record ID</button>
+      <button class="dismiss" id="dismiss">I accept this</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  // --- Easter egg 1: console banner
+  var style1 = 'font: 600 16px "IBM Plex Sans", sans-serif; color: #1a5d4e;';
+  var style2 = 'font: 13px "JetBrains Mono", monospace; color: #4a4f4c;';
+  console.log('%cYou are reading the source.%c\nWe respect that. We have logged it anyway.\n\n' +
+              'Try the Konami code. There is a tier we do not advertise.\n' +
+              '↑ ↑ ↓ ↓ ← → ← → B A', style1, style2);
+
+  // --- Easter egg 2: cookie banner
+  var cookie = document.getElementById('cookie');
+  document.getElementById('cookieOk').addEventListener('click', function(){
+    cookie.classList.add('hidden');
+  });
+
+  // --- Easter egg 3: form submit always returns 409
+  var form = document.getElementById('signupForm');
+  var overlay = document.getElementById('overlay');
+  var dismiss = document.getElementById('dismiss');
+  var copyBtn = document.getElementById('copyRecord');
+
+  function openModal(opts){
+    if (opts) {
+      document.getElementById('modalStatus').textContent = opts.status || 'HTTP 409 — CONFLICT';
+      document.getElementById('modalTitle').textContent  = opts.title  || 'You are already in our records.';
+      document.getElementById('modalBody').textContent   = opts.body   || '';
+      if (opts.hideRecord) {
+        document.getElementById('modalRecord').style.display = 'none';
+        copyBtn.style.display = 'none';
+      } else {
+        document.getElementById('modalRecord').style.display = '';
+        copyBtn.style.display = '';
+      }
+    }
+    overlay.classList.add('open');
+  }
+  function closeModal(){ overlay.classList.remove('open'); }
+  overlay.addEventListener('click', function(e){ if (e.target === overlay) closeModal(); });
+  dismiss.addEventListener('click', closeModal);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    // Generate a vaguely plausible record id tied to the input
+    var email = (document.getElementById('f-email').value || 'anonymous').toLowerCase();
+    var hash = 0;
+    for (var i = 0; i < email.length; i++) { hash = ((hash << 5) - hash + email.charCodeAt(i)) | 0; }
+    var id = '0x' + (Math.abs(hash).toString(16).toUpperCase() + '4D4F4D').substring(0, 12);
+    document.getElementById('modalRecord').innerHTML =
+      '<span class="k">record_id</span>:   ' + id +
+      '<br><span class="k">first_seen</span>:  2019-03-14T04:17:22Z' +
+      '<br><span class="k">last_seen</span>:   today' +
+      '<br><span class="k">exposures</span>:   47 confirmed, 212 estimated' +
+      '<br><span class="k">brokers</span>:     14 downstream (3 unlicensed)' +
+      '<br><span class="k">erasure</span>:     declined (404 by design)';
+    copyBtn.dataset.id = id;
+    openModal();
+  });
+
+  copyBtn.addEventListener('click', function(){
+    var id = this.dataset.id || '0x4D4F4D5941';
+    if (navigator.clipboard) navigator.clipboard.writeText(id);
+    var t = this.textContent;
+    this.textContent = 'Copied.';
+    setTimeout(function(){ copyBtn.textContent = t; }, 1400);
+  });
+
+  // --- Easter egg 4: privacy policy & terms just scroll to top
+  function softLink(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  softLink('privacyLink');
+  softLink('termsLink');
+
+  // --- Easter egg 5: Konami code unlocks the Omega tier
+  var sequence = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  var pos = 0;
+  document.addEventListener('keydown', function(e){
+    var key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (key === sequence[pos]) {
+      pos++;
+      if (pos === sequence.length) {
+        var omega = document.getElementById('omega');
+        if (!omega.classList.contains('unlocked')) {
+          omega.classList.add('unlocked');
+          omega.classList.add('flash');
+          omega.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          console.log('%cΩ Omega tier unlocked.%c You are already paying.', style1, style2);
+        }
+        pos = 0;
+      }
+    } else {
+      pos = (key === sequence[0]) ? 1 : 0;
+    }
+  });
+
+  // --- Easter egg 6: status link throws a soft 500
+  document.getElementById('statusLink').addEventListener('click', function(e){
+    e.preventDefault();
+    openModal({
+      status: 'HTTP 503 — SERVICE DEGRADED (NOMINAL)',
+      title: 'All systems leaking normally.',
+      body: 'The status page is currently being exfiltrated. Please check back in approximately 7 to 90 business days. For urgent inquiries, your data has probably already been published.',
+      hideRecord: true
+    });
+  });
+
+  // --- Breach ticker: generate plausible-looking rolling stats
+  var items = [
+    'EU‑WEST‑1  profiles exposed  +1,284', 'status: nominal',
+    'US‑EAST‑3  index sync        +   912', 'latency: on time',
+    'ASIA‑SE‑2  brokers polling   +    47',
+    'LAT‑AM‑1   erasure requests  −     0',
+    'bulk export throughput       14.7 MiB/s',
+    'uptime (actual leakage)      100.000 %',
+    'open incidents: 1,284', 'closed incidents: 0',
+    'avg time to re‑leak: 2h 41m',
+    'customer sat: resigned',
+    'SOC 2 progress: 37% (imagined)',
+    'kafka partitions: all public'
+  ];
+  var track = document.getElementById('ticker');
+  var html = '';
+  for (var pass = 0; pass < 2; pass++) {
+    for (var j = 0; j < items.length; j++) {
+      var cls = /\+/.test(items[j]) ? 'up' : (/−/.test(items[j]) ? 'dn' : '');
+      html += '<span class="' + cls + '">' + items[j] + '</span><span class="dot"></span>';
+    }
+  }
+  track.innerHTML = html;
+
+  // --- Smooth-anchor nav polish (close any hash jump that would dodge sticky header)
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href').slice(1);
+      if (!id) return;
+      var el = document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.replaceState(null, '', '#' + id);
+    });
+  });
+
+})();
+</script>
+
+</body>
+</html>
